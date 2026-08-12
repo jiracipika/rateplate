@@ -8,27 +8,13 @@ export default function RestaurantsPage() {
         <Link href="/" style={{ fontSize: 14, color: 'var(--ios-blue)', marginBottom: 16, display: 'inline-block' }}>← Back</Link>
         <h1 style={{ fontSize: 28, fontWeight: 700, letterSpacing: '-0.5px', color: '#EBEBF5', marginBottom: 8 }}>Restaurants</h1>
         <p style={{ fontSize: 15, color: 'rgba(235,235,245,0.55)', marginBottom: 24 }}>
-          Restaurants for Rateplate — coming soon with full functionality.
+          Restaurant directory coming soon. Share a plate rating to get started!
         </p>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 12 }}>
-          {[1,2,3,4,5,6].map(i => (
-            <div key={i} style={{
-              borderRadius: 16, overflow: 'hidden', background: '#1C1C1E',
-              boxShadow: 'var(--ios-shadow)',
-            }}>
-              <div style={{ height: 120, background: 'linear-gradient(135deg, hsl(' + (i * 51) + ', 40%, 85%) 0%, hsl(' + ((i * 51) + 30) + ', 45%, 80%) 100%)' }} />
-              <div style={{ padding: 14 }}>
-                <div style={{ fontSize: 15, fontWeight: 600, color: '#EBEBF5', marginBottom: 4 }}>
-                  Restaurants Item {i}
-                </div>
-                <div style={{ fontSize: 12, color: 'rgba(235,235,245,0.55)' }}>
-                  Added {i}d ago
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+        <Link href="/post" style={{
+          display: 'inline-flex', alignItems: 'center', gap: 8,
+          padding: '12px 28px', borderRadius: 14, fontSize: 15, fontWeight: 600,
+          background: '#0A84FF', color: '#fff', textDecoration: 'none',
+        }}>⭐ Post a Plate</Link>
       </div>
     </div>
   );

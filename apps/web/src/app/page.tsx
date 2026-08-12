@@ -2,10 +2,9 @@
 import Link from 'next/link';
 
 const FEATURES = [
-  { label: 'Feed', href: '/feed', icon: '✨', desc: 'Feed feature coming soon' },
-  { label: 'Dish Detail', href: '/dishes', icon: '✨', desc: 'Dish Detail feature coming soon' },
-  { label: 'Restaurants', href: '/restaurants', icon: '✨', desc: 'Restaurants feature coming soon' },
-  { label: 'Restaurant', href: '/restaurants', icon: '✨', desc: 'Restaurant feature coming soon' }
+  { label: 'Feed', href: '/feed', icon: '📸', desc: 'Browse community plate ratings and reviews' },
+  { label: 'Restaurants', href: '/restaurants', icon: '🏪', desc: 'Discover restaurants and their best-plated dishes' },
+  { label: 'Post a Plate', href: '/post', icon: '⭐', desc: 'Rate the plating of a dish you ordered' },
 ];
 
 export default function Landing() {
@@ -26,13 +25,21 @@ export default function Landing() {
           Rate plating, not just taste
         </p>
         <div style={{ display: 'flex', gap: 12, justifyContent: 'center', position: 'relative' }}>
-          <Link href="/feed" style={{
+          <Link href="/post" style={{
             height: 48, borderRadius: 14, padding: '0 28px',
             background: '#fff', color: '#333', fontSize: 16, fontWeight: 600,
             display: 'inline-flex', alignItems: 'center', textDecoration: 'none',
             boxShadow: '0 4px 14px rgba(0,0,0,0.15)',
           }}>
-            Get Started
+            Rate a Plate
+          </Link>
+          <Link href="/feed" style={{
+            height: 48, borderRadius: 14, padding: '0 28px',
+            background: 'rgba(255,255,255,0.1)', color: '#EBEBF5', fontSize: 16, fontWeight: 600,
+            display: 'inline-flex', alignItems: 'center', textDecoration: 'none',
+            border: '1px solid rgba(255,255,255,0.15)',
+          }}>
+            Browse Feed
           </Link>
         </div>
       </div>
