@@ -1,6 +1,7 @@
 'use client';
 import { useState, useRef, useCallback } from 'react';
 import Link from 'next/link';
+import { savePost } from '@/lib/posts';
 
 const CATEGORIES = ['Appetizer', 'Main', 'Dessert', 'Drink', 'Side', 'Other'];
 
@@ -13,6 +14,7 @@ export default function PostaPlatePage() {
   const [comment, setComment] = useState('');
   const [imageUrl, setImageUrl] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const handleFile = useCallback((file: File | undefined) => {
@@ -22,23 +24,18 @@ export default function PostaPlatePage() {
 
   const handleSubmit = () => {
     if (!dishName.trim()) return;
-    // Save locally
-    try {
-      const key = 'rateplate_posts';
-      const existing = JSON.parse(localStorage.getItem(key) || '[]');
-      existing.unshift({
-        id: Date.now().toString(36),
-        dishName: dishName.trim(),
-        restaurant: restaurant.trim(),
-        category,
-        platingScore,
-        tasteScore,
-        comment: comment.trim(),
-        image: imageUrl,
-        createdAt: new Date().toISOString(),
-      });
-      localStorage.setItem(key, JSON.stringify(existing));
-    } catch { /* storage may be blocked */ }
+    const ok = savePost({
+      id: Date.now().toString(36),
+      dishName: dishName.trim(),
+      restaurant: restaurant.trim(),
+      category,
+      platingScore,
+      tasteScore,
+      comment: comment.trim(),
+      image: imageUrl,
+      createdAt: new Date().toISOString(),
+    });
+    setSaveFailed(!ok);
     setSubmitted(true);
   };
 
@@ -48,9 +45,14 @@ export default function PostaPlatePage() {
         <div style={{ maxWidth: 680, margin: '0 auto', padding: '60px 16px 40px', textAlign: 'center' }}>
           <div style={{ fontSize: 48, marginBottom: 16 }}>✅</div>
           <h1 style={{ fontSize: 28, fontWeight: 700, color: '#EBEBF5', marginBottom: 8 }}>Posted!</h1>
-          <p style={{ fontSize: 15, color: 'rgba(235,235,245,0.55)', marginBottom: 24 }}>
+          <p style={{ fontSize: 15, color: 'rgba(235,235,245,0.55)', marginBottom: 8 }}>
             Your plate rating for {dishName} has been saved.
           </p>
+          {saveFailed && (
+            <p role="alert" style={{ fontSize: 13, color: '#FF6B6B', marginBottom: 16 }}>
+              Note: browser storage blocked the save. The post is shown for this session only.
+            </p>
+          )}
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center' }}>
             <button onClick={() => {
               setSubmitted(false); setDishName(''); setRestaurant(''); setComment('');
